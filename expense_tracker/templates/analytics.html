@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🧠 Smart Insights -->
+<div class="card">
+    <h2>Smart Insights 🧠</h2>
+    {% for insight in insights %}
+        <p>{{ insight }}</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Prediction 🔮</h2>
+
+    {% if prediction %}
+        <p>You may spend approximately ₹{{ prediction|round(2) }} this month</p>
+    {% else %}
+        <p>No prediction available yet</p>
+    {% endif %}
+</div>
+
+<!-- 📊 Summary -->
+<div class="card">
+    <h2>Total Spending: ₹{{ total }}</h2>
+    <h3>Average Expense: ₹{{ average }}</h3>
+    <h3>Top Category: {{ top_category }}</h3>
+</div>
+
+<!-- 🥧 Pie Chart -->
+<div class="card">
+    <div class="chart-container">
+        <canvas id="pieChart"></canvas>
+    </div>
+</div>
+
+<!-- 📊 Bar Chart -->
+<div class="card">
+    <div class="chart-container">
+        <canvas id="barChart"></canvas>
+    </div>
+</div>
+
+<!-- 📅 Monthly Chart -->
+<div class="card">
+    <h3>Monthly Spending</h3>
+    <div class="chart-container">
+        <canvas id="monthlyChart"></canvas>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var categories = {{ categories | tojson | safe }};
+    var amounts = {{ amounts | tojson | safe }};
+    var months = {{ months | tojson | safe }};
+    var monthlyAmounts = {{ monthly_amounts | tojson | safe }};
+
+    // 🥧 PIE
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: categories,
+            datasets: [{
+                data: amounts
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // 📊 BAR
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: categories,
+            datasets: [{
+                label: 'Expenses',
+                data: amounts
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // 📅 MONTHLY
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Monthly Expenses',
+                data: monthlyAmounts
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+
+{% endblock %}

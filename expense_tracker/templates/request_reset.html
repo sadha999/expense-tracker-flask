@@ -1,0 +1,10 @@
+<h2>Request Password Reset</h2>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+<form method="POST">
+    <input name="email" placeholder="Enter your email"><br><br>
+    <button type="submit">Send Reset Link</button>
+</form>
